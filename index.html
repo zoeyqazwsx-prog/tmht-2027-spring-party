@@ -3,25 +3,36 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>TMHT 2027 春酒照片上傳測試</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>TMHT 2027 春酒 LIVE</title>
 
   <style>
+
     * {
       box-sizing: border-box;
     }
 
     body {
+
       margin: 0;
+
       min-height: 100vh;
-      padding: 20px;
 
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background:
+        radial-gradient(circle at top left,
+        rgba(220, 173, 91, .18),
+        transparent 35%),
 
-      background: #f8f1e7;
+        linear-gradient(
+          160deg,
+          #fff8ed,
+          #f9eee8
+        );
 
       font-family:
         system-ui,
@@ -29,165 +40,728 @@
         "Segoe UI",
         "Noto Sans TC",
         sans-serif;
+
+      color: #43272c;
+
     }
 
-    .card {
-      width: 100%;
-      max-width: 440px;
 
-      padding: 28px 22px;
+    /* =========================
+       HEADER
+    ========================= */
 
-      background: #fffaf2;
+    .hero {
 
-      border: 1px solid #ead7b6;
-      border-radius: 25px;
-
-      box-shadow:
-        0 15px 40px
-        rgba(100, 35, 48, .12);
+      padding:
+        42px 20px 38px;
 
       text-align: center;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          145deg,
+          #711528,
+          #a5203d
+        );
+
+      position: relative;
+
+      overflow: hidden;
+
     }
+
+
+    .hero::before {
+
+      content: "✦";
+
+      position: absolute;
+
+      top: 18px;
+      left: 28px;
+
+      color: #efd28c;
+
+      font-size: 25px;
+
+    }
+
+
+    .hero::after {
+
+      content: "✦";
+
+      position: absolute;
+
+      right: 32px;
+      bottom: 18px;
+
+      color: #efd28c;
+
+      font-size: 18px;
+
+    }
+
+
+    .brand {
+
+      color: #f2dba6;
+
+      letter-spacing: .22em;
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      margin-bottom: 9px;
+
+    }
+
 
     h1 {
+
       margin: 0;
 
-      color: #861f35;
+      font-size: 30px;
 
-      font-size: 26px;
+      letter-spacing: .04em;
+
     }
 
-    .subtitle {
-      margin: 8px 0 25px;
 
-      color: #756064;
+    .hero-text {
+
+      margin:
+        10px 0 0;
+
+      color: #ffecc7;
+
+      font-size: 14px;
+
     }
+
+
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    main {
+
+      width:
+        min(100%, 760px);
+
+      margin: auto;
+
+      padding:
+        20px;
+
+    }
+
+
+
+    /* =========================
+       UPLOAD CARD
+    ========================= */
+
+    .upload-card {
+
+      background:
+        #fffaf2;
+
+      border:
+        1px solid #ead7b6;
+
+      border-radius:
+        24px;
+
+      padding:
+        24px;
+
+      box-shadow:
+        0 15px 35px
+        rgba(95,31,43,.08);
+
+    }
+
+
+    .upload-card h2 {
+
+      margin:
+        0 0 7px;
+
+      text-align:
+        center;
+
+      color:
+        #7d1d32;
+
+      font-size:
+        21px;
+
+    }
+
+
+    .upload-card .intro {
+
+      margin:
+        0 0 20px;
+
+      text-align:
+        center;
+
+      color:
+        #7d6868;
+
+      font-size:
+        14px;
+
+    }
+
+
+
+    /* Select photo */
 
     .picker {
-      display: block;
 
-      padding: 32px 15px;
+      display:
+        block;
 
-      background: white;
+      padding:
+        27px 15px;
+
+      background:
+        white;
 
       border:
         2px dashed
         #d8b678;
 
-      border-radius: 18px;
+      border-radius:
+        18px;
 
-      cursor: pointer;
+      text-align:
+        center;
+
+      cursor:
+        pointer;
+
     }
+
 
     .camera {
-      font-size: 42px;
-      margin-bottom: 8px;
+
+      font-size:
+        40px;
+
+      margin-bottom:
+        5px;
+
     }
 
-    .small {
-      margin-top: 7px;
 
-      font-size: 12px;
+    .picker-text {
 
-      color: #987d78;
+      font-weight:
+        750;
+
+      color:
+        #5e3035;
+
     }
 
-    input {
-      display: none;
+
+    .hint {
+
+      margin-top:
+        5px;
+
+      color:
+        #9a817a;
+
+      font-size:
+        11px;
+
     }
+
+
+    #photoInput {
+
+      display:
+        none;
+
+    }
+
 
     #preview {
-      display: none;
 
-      width: 100%;
-      max-height: 320px;
+      display:
+        none;
 
-      margin-top: 18px;
+      width:
+        100%;
 
-      object-fit: contain;
+      max-height:
+        360px;
 
-      border-radius: 16px;
+      margin-top:
+        17px;
+
+      object-fit:
+        contain;
+
+      border-radius:
+        16px;
+
+      background:
+        #eee;
+
     }
 
-    button {
-      width: 100%;
 
-      margin-top: 18px;
 
-      padding: 16px;
+    /* upload button */
 
-      border: none;
-      border-radius: 14px;
+    #uploadButton {
+
+      display:
+        block;
+
+      width:
+        100%;
+
+      margin-top:
+        18px;
+
+      padding:
+        16px;
+
+      border:
+        none;
+
+      border-radius:
+        15px;
 
       background:
         linear-gradient(
           135deg,
           #8d1d35,
-          #b52d49
+          #bb3450
         );
 
-      color: white;
+      color:
+        white;
 
-      font-size: 16px;
-      font-weight: 700;
+      font-size:
+        16px;
 
-      cursor: pointer;
+      font-weight:
+        800;
+
+      cursor:
+        pointer;
+
+      box-shadow:
+        0 9px 20px
+        rgba(143,31,54,.20);
+
     }
 
-    button:disabled {
-      opacity: .45;
-      cursor: default;
+
+    #uploadButton:disabled {
+
+      opacity:
+        .45;
+
+      cursor:
+        default;
+
     }
+
 
     #status {
-      min-height: 25px;
 
-      margin-top: 15px;
+      min-height:
+        23px;
 
-      font-size: 14px;
+      margin-top:
+        12px;
 
-      line-height: 1.5;
+      text-align:
+        center;
 
-      word-break: break-word;
+      font-size:
+        13px;
+
+      line-height:
+        1.5;
+
     }
+
 
     .success {
-      color: #19703d;
+
+      color:
+        #157347;
+
     }
 
+
     .error {
-      color: #b42318;
+
+      color:
+        #b42318;
+
     }
+
+
+
+    /* =========================
+       PHOTO WALL
+    ========================= */
+
+    .wall-section {
+
+      margin-top:
+        30px;
+
+    }
+
+
+    .wall-header {
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      gap:
+        15px;
+
+      margin-bottom:
+        15px;
+
+    }
+
+
+    .wall-title {
+
+      margin:
+        0;
+
+      color:
+        #681629;
+
+      font-size:
+        22px;
+
+    }
+
+
+    .live {
+
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      gap:
+        5px;
+
+      padding:
+        5px 9px;
+
+      border-radius:
+        999px;
+
+      background:
+        #f4dfd6;
+
+      color:
+        #8d2036;
+
+      font-size:
+        11px;
+
+      font-weight:
+        800;
+
+    }
+
+
+    .dot {
+
+      width:
+        7px;
+
+      height:
+        7px;
+
+      border-radius:
+        50%;
+
+      background:
+        #cf2746;
+
+    }
+
+
+
+    /* Grid */
+
+    #photoWall {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap:
+        10px;
+
+    }
+
+
+    .photo-card {
+
+      overflow:
+        hidden;
+
+      border-radius:
+        14px;
+
+      background:
+        white;
+
+      box-shadow:
+        0 6px 18px
+        rgba(72,39,43,.08);
+
+      aspect-ratio:
+        1 / 1;
+
+    }
+
+
+    .photo-card img {
+
+      display:
+        block;
+
+      width:
+        100%;
+
+      height:
+        100%;
+
+      object-fit:
+        cover;
+
+    }
+
+
+
+    /* Empty state */
+
+    #emptyState {
+
+      display:
+        none;
+
+      padding:
+        35px 20px;
+
+      text-align:
+        center;
+
+      color:
+        #8d7474;
+
+      background:
+        rgba(255,255,255,.5);
+
+      border-radius:
+        18px;
+
+    }
+
+
+
+    /* load more */
+
+    #loadMoreButton {
+
+      display:
+        none;
+
+      width:
+        100%;
+
+      margin-top:
+        16px;
+
+      padding:
+        13px;
+
+      background:
+        transparent;
+
+      color:
+        #7d2538;
+
+      border:
+        1px solid
+        #cdaaa3;
+
+      border-radius:
+        13px;
+
+      font-weight:
+        700;
+
+      cursor:
+        pointer;
+
+    }
+
+
+
+    /* footer */
+
+    footer {
+
+      padding:
+        30px 15px;
+
+      text-align:
+        center;
+
+      color:
+        #a28a84;
+
+      font-size:
+        11px;
+
+    }
+
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media
+    (max-width: 600px) {
+
+      .hero {
+
+        padding:
+          35px 15px 31px;
+
+      }
+
+
+      h1 {
+
+        font-size:
+          27px;
+
+      }
+
+
+      main {
+
+        padding:
+          14px;
+
+      }
+
+
+      .upload-card {
+
+        padding:
+          19px;
+
+      }
+
+
+      #photoWall {
+
+        grid-template-columns:
+          repeat(2, 1fr);
+
+        gap:
+          8px;
+
+      }
+
+    }
+
   </style>
+
 </head>
 
 
 <body>
 
-  <main class="card">
 
-    <h1>
-      TMHT 2027 春酒 📸
-    </h1>
+<header class="hero">
 
-    <p class="subtitle">
-      Supabase 照片上傳實測
+  <div class="brand">
+    TMHT · 2027 SPRING PARTY
+  </div>
+
+  <h1>
+    春酒精彩時刻 📸
+  </h1>
+
+  <p class="hero-text">
+    一起把今晚最值得珍藏的畫面留下來
+  </p>
+
+</header>
+
+
+
+<main>
+
+
+  <!-- ========================
+       UPLOAD
+  ========================= -->
+
+  <section class="upload-card">
+
+    <h2>
+      分享你的精彩瞬間
+    </h2>
+
+    <p class="intro">
+      拍下今晚最有趣的畫面，分享給大家！
     </p>
 
 
     <label
-      for="photoInput"
-      class="picker">
+      class="picker"
+      for="photoInput">
 
       <div class="camera">
         📷
       </div>
 
-      <strong>
-        點這裡選擇／拍攝照片
-      </strong>
+      <div class="picker-text">
+        拍照／選擇照片
+      </div>
 
-      <div class="small">
+      <div class="hint">
         JPG、PNG、WebP
       </div>
 
@@ -209,9 +783,10 @@
 
     <button
       id="uploadButton"
+      type="button"
       disabled>
 
-      上傳測試照片
+      上傳照片
 
     </button>
 
@@ -221,77 +796,201 @@
       aria-live="polite">
     </div>
 
-  </main>
+  </section>
+
+
+
+
+  <!-- ========================
+       LIVE PHOTO WALL
+  ========================= -->
+
+  <section class="wall-section">
+
+    <div class="wall-header">
+
+      <h2 class="wall-title">
+        ✨ LIVE 照片牆
+      </h2>
+
+      <div class="live">
+
+        <span class="dot"></span>
+
+        LIVE
+
+      </div>
+
+    </div>
+
+
+    <div id="photoWall"></div>
+
+
+    <div id="emptyState">
+
+      📷<br><br>
+
+      還沒有照片<br>
+
+      成為今晚第一個分享的人吧！
+
+    </div>
+
+
+    <button
+      id="loadMoreButton"
+      type="button">
+
+      載入更多照片
+
+    </button>
+
+
+  </section>
+
+
+</main>
+
+
+
+<footer>
+
+  和泰豐田物料運搬 · 2027 春酒
+
+</footer>
+
 
 
 <script>
 
+
+/* ==================================
+   SUPABASE SETTINGS
+================================== */
+
 const SUPABASE_URL =
   "https://eslidbbafbhhvytaltmh.supabase.co";
 
+
 const SUPABASE_KEY =
   "sb_publishable_spbCPv9jugbFYa_KeIAWlQ_I_XjW9uu";
+
 
 const BUCKET =
   "spring-party-photos";
 
 
-const input =
-  document.getElementById("photoInput");
+
+/* ==================================
+   DOM
+================================== */
+
+const photoInput =
+  document.getElementById(
+    "photoInput"
+  );
+
 
 const preview =
-  document.getElementById("preview");
+  document.getElementById(
+    "preview"
+  );
+
 
 const uploadButton =
-  document.getElementById("uploadButton");
+  document.getElementById(
+    "uploadButton"
+  );
 
-const status =
-  document.getElementById("status");
+
+const statusBox =
+  document.getElementById(
+    "status"
+  );
+
+
+const photoWall =
+  document.getElementById(
+    "photoWall"
+  );
+
+
+const emptyState =
+  document.getElementById(
+    "emptyState"
+  );
+
+
+const loadMoreButton =
+  document.getElementById(
+    "loadMoreButton"
+  );
+
 
 
 let selectedFile = null;
 
+let allPhotos = [];
 
-/* ==============================
-   選照片
-================================ */
+let visibleCount = 12;
 
-input.addEventListener(
+
+
+/* ==================================
+   SELECT PHOTO
+================================== */
+
+photoInput.addEventListener(
   "change",
   function () {
 
-    selectedFile =
-      input.files[0];
+    const file =
+      photoInput.files[0];
 
-    if (!selectedFile) {
+
+    if (!file) {
+
       return;
+
     }
+
+
+    const allowedTypes = [
+
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+
+    ];
 
 
     if (
-      ![
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-      ].includes(selectedFile.type)
+      !allowedTypes.includes(
+        file.type
+      )
     ) {
 
-      status.innerText =
+      statusBox.textContent =
         "❌ 請選擇 JPG、PNG 或 WebP 圖片";
 
-      status.className =
+      statusBox.className =
         "error";
 
-      selectedFile = null;
-
       return;
+
     }
+
+
+    selectedFile =
+      file;
 
 
     preview.src =
       URL.createObjectURL(
-        selectedFile
+        file
       );
+
 
     preview.style.display =
       "block";
@@ -301,137 +1000,382 @@ input.addEventListener(
       false;
 
 
-    status.innerText =
-      "已選擇：" +
-      selectedFile.name;
+    statusBox.textContent =
+      "照片已準備完成 ✨";
 
-    status.className =
+
+    statusBox.className =
       "";
 
   }
 );
 
 
-/* ==============================
-   上傳照片
-================================ */
+
+/* ==================================
+   IMAGE COMPRESSION
+================================== */
+
+async function compressImage(file) {
+
+
+  const objectURL =
+    URL.createObjectURL(
+      file
+    );
+
+
+  const image =
+    new Image();
+
+
+  await new Promise(
+    (resolve, reject) => {
+
+      image.onload =
+        resolve;
+
+      image.onerror =
+        reject;
+
+      image.src =
+        objectURL;
+
+    }
+  );
+
+
+  const MAX_SIZE =
+    1600;
+
+
+  let width =
+    image.width;
+
+
+  let height =
+    image.height;
+
+
+  if (
+    width > MAX_SIZE ||
+    height > MAX_SIZE
+  ) {
+
+
+    const ratio =
+      Math.min(
+
+        MAX_SIZE / width,
+
+        MAX_SIZE / height
+
+      );
+
+
+    width =
+      Math.round(
+        width * ratio
+      );
+
+
+    height =
+      Math.round(
+        height * ratio
+      );
+
+  }
+
+
+
+  const canvas =
+    document.createElement(
+      "canvas"
+    );
+
+
+  canvas.width =
+    width;
+
+
+  canvas.height =
+    height;
+
+
+  const context =
+    canvas.getContext(
+      "2d"
+    );
+
+
+  context.drawImage(
+
+    image,
+
+    0,
+    0,
+
+    width,
+    height
+
+  );
+
+
+  URL.revokeObjectURL(
+    objectURL
+  );
+
+
+  return new Promise(
+
+    (resolve, reject) => {
+
+      canvas.toBlob(
+
+        blob => {
+
+          if (blob) {
+
+            resolve(blob);
+
+          }
+
+          else {
+
+            reject(
+              new Error(
+                "照片壓縮失敗"
+              )
+            );
+
+          }
+
+        },
+
+        "image/jpeg",
+
+        0.78
+
+      );
+
+    }
+
+  );
+
+}
+
+
+
+/* ==================================
+   UPLOAD PHOTO
+================================== */
 
 uploadButton.addEventListener(
   "click",
   async function () {
 
+
     if (!selectedFile) {
+
       return;
+
     }
 
 
     uploadButton.disabled =
       true;
 
-    status.className =
+
+    statusBox.className =
       "";
 
-    status.innerText =
-      "☁️ 上傳中⋯";
 
+    statusBox.textContent =
+      "☁️ 照片處理中…";
 
-    const extension =
-      selectedFile.name
-        .split(".")
-        .pop()
-        .toLowerCase();
-
-
-    const fileName =
-      "test-" +
-      Date.now() +
-      "-" +
-      Math.random()
-        .toString(36)
-        .substring(2,8) +
-      "." +
-      extension;
-
-
-    const uploadURL =
-      SUPABASE_URL +
-      "/storage/v1/object/" +
-      BUCKET +
-      "/" +
-      fileName;
 
 
     try {
 
+
+      /* Compress */
+
+      const compressedBlob =
+        await compressImage(
+          selectedFile
+        );
+
+
+      statusBox.textContent =
+        "☁️ 上傳中…";
+
+
+
+      /* Unique filename */
+
+      const fileName =
+
+        "party-" +
+
+        Date.now() +
+
+        "-" +
+
+        Math.random()
+          .toString(36)
+          .substring(2, 8) +
+
+        ".jpg";
+
+
+
+      const uploadURL =
+
+        SUPABASE_URL +
+
+        "/storage/v1/object/" +
+
+        BUCKET +
+
+        "/" +
+
+        fileName;
+
+
+
       const response =
         await fetch(
+
           uploadURL,
+
           {
 
             method:
               "POST",
+
 
             headers: {
 
               "apikey":
                 SUPABASE_KEY,
 
+
               "Authorization":
                 "Bearer " +
                 SUPABASE_KEY,
 
+
               "Content-Type":
-                selectedFile.type,
+                "image/jpeg",
+
 
               "x-upsert":
                 "false"
 
             },
 
+
             body:
-              selectedFile
+              compressedBlob
+
           }
+
         );
+
 
 
       const responseText =
         await response.text();
 
 
+
       if (!response.ok) {
 
         throw new Error(
+
           "HTTP " +
+
           response.status +
+
           " - " +
+
           responseText
+
         );
 
       }
 
 
-      status.innerText =
-        "✅ 上傳成功！請到 Supabase Storage 查看照片。";
 
-      status.className =
+      statusBox.textContent =
+        "✅ 上傳成功！照片已加入 LIVE 照片牆";
+
+
+      statusBox.className =
         "success";
 
 
-      uploadButton.innerText =
-        "✅ 上傳成功";
+      /* Reset */
+
+      photoInput.value =
+        "";
+
+
+      preview.style.display =
+        "none";
+
+
+      selectedFile =
+        null;
+
+
+      uploadButton.disabled =
+        true;
+
+
+
+      /* reload photos */
+
+      visibleCount =
+        12;
+
+
+      await loadPhotos();
+
+
+      /* scroll to photo wall */
+
+      document
+        .querySelector(
+          ".wall-section"
+        )
+        .scrollIntoView({
+
+          behavior:
+            "smooth"
+
+        });
+
 
     }
 
 
     catch (error) {
 
-      console.error(error);
 
-      status.innerText =
+      console.error(
+        error
+      );
+
+
+      statusBox.textContent =
+
         "❌ 上傳失敗：" +
+
         error.message;
 
-      status.className =
+
+      statusBox.className =
         "error";
 
 
@@ -443,7 +1387,337 @@ uploadButton.addEventListener(
   }
 );
 
+
+
+/* ==================================
+   LOAD FILE LIST
+================================== */
+
+async function loadPhotos() {
+
+
+  try {
+
+
+    const listURL =
+
+      SUPABASE_URL +
+
+      "/storage/v1/object/list/" +
+
+      BUCKET;
+
+
+
+    const response =
+      await fetch(
+
+        listURL,
+
+        {
+
+          method:
+            "POST",
+
+
+          headers: {
+
+            "apikey":
+              SUPABASE_KEY,
+
+
+            "Authorization":
+              "Bearer " +
+              SUPABASE_KEY,
+
+
+            "Content-Type":
+              "application/json"
+
+          },
+
+
+          body:
+            JSON.stringify({
+
+              prefix:
+                "",
+
+
+              limit:
+                100,
+
+
+              offset:
+                0,
+
+
+              sortBy: {
+
+                column:
+                  "created_at",
+
+                order:
+                  "desc"
+
+              }
+
+            })
+
+        }
+
+      );
+
+
+
+    const result =
+      await response.json();
+
+
+
+    if (!response.ok) {
+
+      throw new Error(
+
+        JSON.stringify(
+          result
+        )
+
+      );
+
+    }
+
+
+
+    allPhotos =
+
+      result.filter(
+
+        item =>
+
+          item.name &&
+
+          !item.name.startsWith(
+            "."
+          )
+
+      );
+
+
+
+    renderPhotos();
+
+
+  }
+
+
+  catch (error) {
+
+
+    console.error(
+      "Photo wall error:",
+      error
+    );
+
+
+    photoWall.innerHTML =
+
+      '<div style="' +
+
+      'grid-column:1/-1;' +
+
+      'text-align:center;' +
+
+      'color:#a44;' +
+
+      'padding:20px;' +
+
+      '">' +
+
+      '照片牆讀取失敗' +
+
+      '</div>';
+
+  }
+
+}
+
+
+
+/* ==================================
+   RENDER PHOTO WALL
+================================== */
+
+function renderPhotos() {
+
+
+  photoWall.innerHTML =
+    "";
+
+
+  if (
+    allPhotos.length === 0
+  ) {
+
+
+    emptyState.style.display =
+      "block";
+
+
+    loadMoreButton.style.display =
+      "none";
+
+
+    return;
+
+  }
+
+
+  emptyState.style.display =
+    "none";
+
+
+
+  const visiblePhotos =
+
+    allPhotos.slice(
+
+      0,
+
+      visibleCount
+
+    );
+
+
+
+  visiblePhotos.forEach(
+
+    photo => {
+
+
+      const card =
+        document.createElement(
+          "div"
+        );
+
+
+      card.className =
+        "photo-card";
+
+
+
+      const img =
+        document.createElement(
+          "img"
+        );
+
+
+      img.loading =
+        "lazy";
+
+
+      img.alt =
+        "春酒精彩照片";
+
+
+      img.src =
+
+        SUPABASE_URL +
+
+        "/storage/v1/object/public/" +
+
+        BUCKET +
+
+        "/" +
+
+        encodeURIComponent(
+          photo.name
+        );
+
+
+
+      card.appendChild(
+        img
+      );
+
+
+      photoWall.appendChild(
+        card
+      );
+
+
+    }
+
+  );
+
+
+
+  if (
+    visibleCount <
+    allPhotos.length
+  ) {
+
+
+    loadMoreButton.style.display =
+      "block";
+
+  }
+
+
+  else {
+
+
+    loadMoreButton.style.display =
+      "none";
+
+  }
+
+}
+
+
+
+/* ==================================
+   LOAD MORE
+================================== */
+
+loadMoreButton.addEventListener(
+  "click",
+  function () {
+
+
+    visibleCount +=
+      12;
+
+
+    renderPhotos();
+
+  }
+);
+
+
+
+/* ==================================
+   START
+================================== */
+
+loadPhotos();
+
+
+
+/* refresh every 20 sec */
+
+setInterval(
+
+  loadPhotos,
+
+  20000
+
+);
+
+
 </script>
 
+
 </body>
+
 </html>
